@@ -1,2 +1,3 @@
 [ungrouped]
+bear ansible_host=fntz.net ansibler_user=iac
 digital ansible_host=droplet.fntz.net ansible_user=iac
