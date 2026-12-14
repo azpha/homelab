@@ -31,7 +31,7 @@
       XDG_DATA_HOME: /pelican-data
       TRUSTED_PROXIES: "172.18.0.0/16"
       APP_URL: "https://{{ PELICAN_APP_URL }}"
-      ADMIN_EMAIL: "{{ PELICAN_EMAIL }}"
+      LE_EMAIL: "{{ PELICAN_EMAIL }}"
       BEHIND_PROXY: "true"
     labels:
       traefik.enable: "true"
