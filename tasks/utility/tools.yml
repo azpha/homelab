@@ -5,9 +5,15 @@
   vars:
     name: tools
     image:
-      name: git.alexav.gg/alex/tools
+      name: ghcr.io/azpha/tools
       tag: latest
     networks:
       - name: tunnel
     env:
       NODE_ENV: production
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.tools.rule: Host(`tools.fntz.net`)
+      traefik.http.routers.tools.entrypoints: webSecure
+      traefik.http.routers.tools.tls.certresolver: letsencrypt
+      traefik.http.services.tools.loadbalancer.server.port: "80"

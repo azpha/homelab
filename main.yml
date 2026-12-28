@@ -96,6 +96,9 @@
     - name: Deploy Nextcloud
       import_tasks: tasks/media/nextcloud.yml
       tags: nextcloud_deploy
+    - name: Deploy Tools
+      import_tasks: tasks/utility/tools.yml
+      tags: tools_deploy
 
 - hosts: digital
   roles:
