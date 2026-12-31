@@ -56,6 +56,10 @@
       OIDC_ADMIN_GROUP: "admin"
       OIDC_WELLKNOWN: "{{ DROPOSS_OIDC_WELLKNOWN }}"
       OIDC_PROVIDER_NAME: "PocketID"
+      IGDB_CLIENT_ID: "{{ DROPOSS_IGDB_CLIENT_ID }}"
+      IGDB_CLIENT_SECRET: "{{ DROPOSS_IGDB_CLIENT_SECRET }}"
+      PCGAMINGWIKI_BOT_USERNAME: "{{ DROPOSS_PCGW_USERNAME }}"
+      PCGAMINGWIKI_BOT_PASSWORD: "{{ DROPOSS_PCGW_PASSWORD }}"
     labels:
       traefik.enable: "true"
       traefik.http.routers.droposs.rule: Host(`games.fntz.net`)
