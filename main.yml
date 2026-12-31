@@ -99,6 +99,9 @@
     - name: Deploy Tools
       import_tasks: tasks/utility/tools.yml
       tags: tools_deploy
+    - name: Deploy DropOSS
+      import_tasks: tasks/gaming/droposs.yml
+      tags: droposs_deploy
 
 - hosts: digital
   roles:

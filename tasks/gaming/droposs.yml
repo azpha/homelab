@@ -1,0 +1,56 @@
+---
+- name: Deploy DropOSS Postgres
+  include_role:
+    name: docker
+  vars:
+    name: droposs_postgres
+    directories:
+      - "{{ data_dir }}/droposs"
+      - "{{ data_dir }}/droposs/library"
+      - "{{ data_dir }}/droposs/data"
+      - "{{ data_dir }}/droposs/db"
+    network_name: "droposs"
+    networks:
+      - name: droposs
+    healthcheck:
+      test: pg_isready -d drop -U drop
+      start_period: 10s
+      retries: 5
+      timeout: 60s
+      interval: 30s
+    image:
+      name: postgres:14-alpine
+      volumes:
+        - "{{ data_dir }}/droposs/db:/var/lib/postgresql/data"
+      env:
+        POSTGRES_PASSWORD: drop
+        POSTGRES_USER: drop
+        POSTGRES_DB: drop
+
+- name: Deploy DropOSS
+  include_role:
+    name: docker
+  vars:
+    name: droposs
+    directories:
+      - "{{ data_dir }}/droposs"
+      - "{{ data_dir }}/droposs/library"
+      - "{{ data_dir }}/droposs/data"
+    networks:
+      - name: homelab
+      - name: droposs
+    image:
+      name: ghcr.io/drop-oss/drop:0.4.0-rc-5
+      tag: latest
+    volumes:
+      - "{{ data_dir }}/droposs/library:/library"
+      - "{{ data_dir }}/droposs/data:/data"
+    env:
+      DATABASE_URL: postgres://drop:drop@postgres:5432/drop
+      EXTERNAL_URL: "https://games.fntz.net"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.droposs.rule: Host(`games.fntz.net`)
+      traefik.http.routers.droposs.entrypoints: webSecure
+      traefik.http.routers.droposs.tls.certresolver: letsencrypt
+      traefik.http.services.emdroposs.loadbalancer.server.port: "3000"
