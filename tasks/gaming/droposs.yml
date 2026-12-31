@@ -46,6 +46,7 @@
     volumes:
       - "{{ data_dir }}/droposs/library:/library"
       - "{{ data_dir }}/droposs/data:/data"
+      - "{{ media_path }}/Games/Desktop:/games"
     env:
       DATABASE_URL: postgres://drop:drop@droposs_postgres:5432/drop
       EXTERNAL_URL: "https://games.fntz.net"
