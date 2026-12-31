@@ -19,8 +19,8 @@
       timeout: 60s
       interval: 30s
     image:
-      name: postgres:14-alpine
-      tag: latest
+      name: postgres
+      tag: 14-alpine
     volumes:
       - "{{ data_dir }}/droposs/db:/var/lib/postgresql/data"
     env:
@@ -41,8 +41,8 @@
       - name: homelab
       - name: droposs
     image:
-      name: ghcr.io/drop-oss/drop:0.4.0-rc-5
-      tag: latest
+      name: ghcr.io/drop-oss/drop
+      tag: 0.4.0-rc-5
     volumes:
       - "{{ data_dir }}/droposs/library:/library"
       - "{{ data_dir }}/droposs/data:/data"
