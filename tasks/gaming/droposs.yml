@@ -47,7 +47,7 @@
       - "{{ data_dir }}/droposs/library:/library"
       - "{{ data_dir }}/droposs/data:/data"
     env:
-      DATABASE_URL: postgres://drop:drop@postgres:5432/drop
+      DATABASE_URL: postgres://drop:drop@droposs_postgres:5432/drop
       EXTERNAL_URL: "https://games.fntz.net"
       DISABLE_SIMPLE_AUTH: "true"
       OIDC_CLIENT_ID: "{{ DROPOSS_OIDC_CLIENT_ID }}"
