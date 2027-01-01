@@ -102,6 +102,9 @@
     - name: Deploy DropOSS
       import_tasks: tasks/gaming/droposs.yml
       tags: droposs_deploy
+    - name: Deploy Dialease
+      import_tasks: tasks/media/dialease.yml
+      tags: dialease_deploy
 
 - hosts: digital
   roles:

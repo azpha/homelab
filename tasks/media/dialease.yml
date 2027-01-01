@@ -1,0 +1,23 @@
+---
+- name: Deploy Dialease
+  include_role:
+    name: docker
+  vars:
+    name: dialease
+    directories:
+      - "{{ data_dir }}/dialease"
+    image:
+      name: ghcr.io/azpha/dialease
+      tag: latest
+    volumes:
+      - "{{ data_dir }}/dialease:/data"
+    networks:
+      - name: "{{ docker_network_name }}"
+    env:
+      RADIO_PASSWORD: "{{ RADIO_PASSWORD }}"
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.dialease.rule: Host(`radio.fntz.net`)
+      traefik.http.routers.dialease.entrypoints: webSecure
+      traefik.http.routers.dialease.tls.certresolver: letsencrypt
+      traefik.http.services.dialease.loadbalancer.server.port: "8080"
